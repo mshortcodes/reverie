@@ -9,15 +9,15 @@ func (app *application) routes() http.Handler {
 	mux.Handle("GET /static/", http.StripPrefix("/static", fileServer))
 
 	mux.HandleFunc("GET /{$}", app.home)
-	mux.HandleFunc("GET /", notFound)
+	mux.HandleFunc("GET /", app.notFound)
 
-	mux.HandleFunc("GET /teachers", listTeachers)
-	mux.HandleFunc("GET /teachers/{id}", viewTeacher)
+	mux.HandleFunc("GET /teachers", app.listTeachers)
+	mux.HandleFunc("GET /teachers/{id}", app.viewTeacher)
 
-	mux.HandleFunc("GET /recital/signup", viewRecitalForm)
-	mux.HandleFunc("POST /recital/signup", submitRecitalForm)
+	mux.HandleFunc("GET /recital/signup", app.viewRecitalForm)
+	mux.HandleFunc("POST /recital/signup", app.submitRecitalForm)
 
-	mux.HandleFunc("GET /recital/participants", listRecitalParticipants)
+	mux.HandleFunc("GET /recital/participants", app.listRecitalParticipants)
 
 	return mux
 }

@@ -1,41 +1,40 @@
 package main
 
 import (
-	"fmt"
 	"net/http"
 	"strconv"
 )
 
-func notFound(w http.ResponseWriter, r *http.Request) {
-	w.WriteHeader(http.StatusNotFound)
-	w.Write([]byte("not found"))
+func (app *application) notFound(w http.ResponseWriter, r *http.Request) {
+	app.render(w, r, http.StatusNotFound, "not_found.tmpl", templateData{})
 }
 
 func (app *application) home(w http.ResponseWriter, r *http.Request) {
 	app.render(w, r, http.StatusOK, "home.tmpl", templateData{})
 }
 
-func listTeachers(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte("list teachers here.."))
+func (app *application) listTeachers(w http.ResponseWriter, r *http.Request) {
+	app.render(w, r, http.StatusOK, "teachers.tmpl", templateData{})
 }
 
-func viewTeacher(w http.ResponseWriter, r *http.Request) {
+func (app *application) viewTeacher(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.Atoi(r.PathValue("id"))
 	if err != nil || id < 1 {
-		notFound(w, r)
+		app.notFound(w, r)
 		return
 	}
-	fmt.Fprintf(w, "viewing teacher with id %d", id)
+
+	app.render(w, r, http.StatusOK, "teacher.tmpl", templateData{})
 }
 
-func viewRecitalForm(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte("view recital form..."))
+func (app *application) viewRecitalForm(w http.ResponseWriter, r *http.Request) {
+	app.render(w, r, http.StatusOK, "recital.tmpl", templateData{})
 }
 
-func submitRecitalForm(w http.ResponseWriter, r *http.Request) {
+func (app *application) submitRecitalForm(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte("submit recital form..."))
 }
 
-func listRecitalParticipants(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte("list recital participants here..."))
+func (app *application) listRecitalParticipants(w http.ResponseWriter, r *http.Request) {
+	app.render(w, r, http.StatusOK, "participants.tmpl", templateData{})
 }

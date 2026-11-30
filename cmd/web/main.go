@@ -4,10 +4,14 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+
+	"github.com/mshortcodes/reverie/internal/models"
 )
 
 type application struct {
 	templateCache map[string]*template.Template
+	teachers      *models.TeacherModel
+	participants  *models.ParticipantModel
 }
 
 func main() {
@@ -18,6 +22,8 @@ func main() {
 
 	app := &application{
 		templateCache: templateCache,
+		teachers:      &models.TeacherModel{},     // TODO: pass db here
+		participants:  &models.ParticipantModel{}, // TODO: pass db here
 	}
 
 	mux := app.routes()
