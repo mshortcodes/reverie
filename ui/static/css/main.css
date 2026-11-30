@@ -1,4 +1,4 @@
-/*global styles*/
+/*global*/
 :root {
     --neutral-300: #d4d4d4;
     --neutral-700: #404040;
@@ -19,7 +19,7 @@ body {
     flex-direction: column;
 }
 
-/*header styles*/
+/*header*/
 header {
     display: flex;
     justify-content: space-between;
@@ -104,13 +104,14 @@ ul a:hover {
 }
 
 
-/*main styles*/
-/*home page*/
+/*main*/
 main {
     flex: 1;
     display: flex;
     flex-direction: column;
 }
+
+/*home page*/
 
 .hero-section {
     width: 100%;
@@ -183,7 +184,21 @@ h2 {
     }
 }
 
-/*footer styles*/
+/*not found page*/
+.not-found-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.not-found-container a {
+    color: inherit;
+}
+
+/*footer*/
 footer {
     display: flex;
     justify-content: center;
