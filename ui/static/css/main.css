@@ -1,5 +1,4 @@
 /*global styles*/
-
 :root {
     --neutral-300: #d4d4d4;
     --neutral-700: #404040;
@@ -29,7 +28,7 @@ header {
     height: 4rem;
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 1;
 }
 
 h1 {
@@ -58,12 +57,16 @@ ul {
     height: 100%;
     list-style: none;
     display: flex;
-    gap: 1rem;
 }
 
 ul li {
     display: flex;
     flex: 1;
+    border-right: 1px solid var(--neutral-300);
+}
+
+ul li:first-child {
+    border-left: 1px solid var(--neutral-300);
 }
 
 ul a {
@@ -80,7 +83,29 @@ ul a:hover {
     background-color: rgba(255, 255, 255, 0.10);
 }
 
+/*fix nav on smaller screens*/
+@media (max-width: 1024px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    ul li {
+        border: none;
+        flex: auto;
+    }
+
+    ul li:first-child {
+        border: none;
+    }
+}
+
+
 /*main styles*/
+/*home page*/
 main {
     flex: 1;
     display: flex;
@@ -111,6 +136,7 @@ h2 {
 .about-h2 {
     grid-column: 2;
     text-align: center;
+    align-self: center;
 }
 
 .about-text {
@@ -128,6 +154,7 @@ h2 {
 .teachers-h2 {
     grid-column: 3;
     text-align: center;
+    align-self: center;
 }
 
 .teachers-text {
@@ -135,6 +162,7 @@ h2 {
     line-height: 1.5;
 }
 
+/*fix home grid on smaller screens*/
 @media (max-width: 1024px) {
     .about-h2 {
         grid-column: 1 / -1;
@@ -155,7 +183,6 @@ h2 {
 }
 
 /*footer styles*/
-
 footer {
     display: flex;
     justify-content: center;
