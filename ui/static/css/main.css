@@ -124,6 +124,7 @@ main {
 
 h2 {
     font-size: 2rem;
+    color: var(--orange-500);
 }
 
 .about-section {
