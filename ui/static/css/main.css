@@ -19,6 +19,15 @@ body {
     flex-direction: column;
 }
 
+h1 {
+    color: var(--orange-500);
+}
+
+h2 {
+    font-size: 2rem;
+    color: var(--orange-500);
+}
+
 /*header*/
 header {
     display: flex;
@@ -29,10 +38,6 @@ header {
     position: sticky;
     top: 0;
     z-index: 1;
-}
-
-h1 {
-    color: var(--orange-500);
 }
 
 .logo-container {
@@ -123,11 +128,6 @@ main {
     object-fit: cover;
 }
 
-h2 {
-    font-size: 2rem;
-    color: var(--orange-500);
-}
-
 .about-section {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -196,6 +196,47 @@ h2 {
 
 .not-found-container a {
     color: inherit;
+}
+
+/*recital form page*/
+.recital-grid {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 100vh;
+    background-image: url("/static/img/snowflakes.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+form {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid black;
+    border-radius: 1rem;
+    padding: 1rem;
+}
+
+form h2 {
+    padding-bottom: 1rem;
+    text-align: center;
+}
+
+.form-group {
+    padding: 1rem 0rem;
+}
+
+form input {
+    display: block;
+    width: 100%;
+    padding: 0.25rem;
+    border: 1px solid var(--neutral-700);
+    border-radius: 0.25rem;
+}
+
+form input:focus {
+    outline: none;
+    border-color: var(--orange-500);
 }
 
 /*footer*/

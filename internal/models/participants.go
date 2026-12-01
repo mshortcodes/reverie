@@ -8,7 +8,7 @@ type Participant struct {
 	Age        int
 	Email      string
 	Instrument string
-	Piece      string
+	Song       string
 	Composer   string
 }
 
