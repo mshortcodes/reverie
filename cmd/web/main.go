@@ -11,7 +11,7 @@ import (
 type application struct {
 	templateCache map[string]*template.Template
 	teachers      *models.TeacherModel
-	participants  *models.ParticipantModel
+	performers    *models.PerformerModel
 }
 
 func main() {
@@ -22,8 +22,8 @@ func main() {
 
 	app := &application{
 		templateCache: templateCache,
-		teachers:      &models.TeacherModel{},     // TODO: pass db here
-		participants:  &models.ParticipantModel{}, // TODO: pass db here
+		teachers:      &models.TeacherModel{},   // TODO: pass db here
+		performers:    &models.PerformerModel{}, // TODO: pass db here
 	}
 
 	mux := app.routes()

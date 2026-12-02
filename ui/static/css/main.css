@@ -226,6 +226,11 @@ form h2 {
     padding: 1rem 0rem;
 }
 
+.form-group:last-child {
+    display: flex;
+    justify-content: center;
+}
+
 form input {
     display: block;
     width: 100%;
@@ -237,6 +242,15 @@ form input {
 form input:focus {
     outline: none;
     border-color: var(--orange-500);
+}
+
+.submit-btn {
+    cursor: pointer;
+    background-color: var(--orange-500);
+}
+
+.submit-btn:hover {
+    background-color: rgba(249, 115, 22, 0.8);
 }
 
 /*footer*/

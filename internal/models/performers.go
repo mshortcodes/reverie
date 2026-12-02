@@ -2,7 +2,7 @@ package models
 
 import "database/sql"
 
-type Participant struct {
+type Performer struct {
 	ID         int
 	Name       string
 	Age        int
@@ -12,6 +12,6 @@ type Participant struct {
 	Composer   string
 }
 
-type ParticipantModel struct {
+type PerformerModel struct {
 	DB *sql.DB
 }

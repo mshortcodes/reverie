@@ -23,7 +23,7 @@ This project is a comprehensive website for a Music Academy, developed as the te
 2.  **Teachers Grid:** Displays a list of all teachers, dynamically generated from the database.
 3.  **Teacher Detail View:** A dynamic template that displays detailed information for a selected teacher (counts as 1 page for structure, but serves ~20 dynamic views).
 4.  **Recital Sign-up Form:** A form for students to register for upcoming recitals.
-5.  **Recital Participants List:** Displays the current list of registered participants, dynamically pulled from the database.
+5.  **Recital Performers List:** Displays the current list of registered performers, dynamically pulled from the database.
 
 ## Extra Credit Goals
 

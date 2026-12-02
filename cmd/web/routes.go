@@ -17,7 +17,7 @@ func (app *application) routes() http.Handler {
 	mux.HandleFunc("GET /recital/signup", app.viewRecitalForm)
 	mux.HandleFunc("POST /recital/signup", app.submitRecitalForm)
 
-	mux.HandleFunc("GET /recital/participants", app.listRecitalParticipants)
+	mux.HandleFunc("GET /recital/performers", app.listRecitalPerformers)
 
 	return mux
 }

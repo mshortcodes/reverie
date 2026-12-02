@@ -35,6 +35,6 @@ func (app *application) submitRecitalForm(w http.ResponseWriter, r *http.Request
 	w.Write([]byte("submit recital form..."))
 }
 
-func (app *application) listRecitalParticipants(w http.ResponseWriter, r *http.Request) {
-	app.render(w, r, http.StatusOK, "participants.tmpl", templateData{})
+func (app *application) listRecitalPerformers(w http.ResponseWriter, r *http.Request) {
+	app.render(w, r, http.StatusOK, "performers.tmpl", templateData{})
 }
