@@ -4,32 +4,49 @@
     <h2>Winter Wonderland Recital</h2>
     <div class="form-group">
       <label for="name">Name</label>
-      <input type="text" id="name" />
+      <input type="text" id="name" name="name" />
       <span class="error" id="name-error"></span>
     </div>
     <div class="form-group">
       <label for="age">Age</label>
-      <input type="number" id="age" />
+      <input type="number" id="age" name="age" />
       <span class="error" id="age-error"></span>
     </div>
     <div class="form-group">
       <label for="email">Email</label>
-      <input type="email" id="email" />
+      <input type="email" id="email" name="email" />
       <span class="error" id="email-error"></span>
     </div>
     <div class="form-group">
       <label for="instrument">Instrument</label>
-      <input type="text" id="instrument" />
+      <input type="text" list="instruments" id="instrument" name="instrument" />
+      <datalist id="instruments">
+        <option value="Bass"></option>
+        <option value="Cello"></option>
+        <option value="Clarinet"></option>
+        <option value="Drums"></option>
+        <option value="Guitar"></option>
+        <option value="Oboe"></option>
+        <option value="Piano"></option>
+        <option value="Saxophone"></option>
+        <option value="Trumpet"></option>
+        <option value="Trombone"></option>
+        <option value="Tuba"></option>
+        <option value="Ukulele"></option>
+        <option value="Voice"></option>
+        <option value="Viola"></option>
+        <option value="Violin"></option>
+      </datalist>
       <span class="error" id="instrument-error"></span>
     </div>
     <div class="form-group">
       <label for="song">Song</label>
-      <input type="text" id="song" />
+      <input type="text" id="song" name="song" />
       <span class="error" id="song-error"></span>
     </div>
     <div class="form-group">
       <label for="composer">Composer</label>
-      <input type="text" id="composer" />
+      <input type="text" id="composer" name="composer" />
       <span class="error" id="composer-error"></span>
     </div>
     <div class="form-group">
