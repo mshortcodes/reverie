@@ -1,9 +1,15 @@
 package main
 
 import (
+	"log"
 	"net/http"
 	"strconv"
+
+	"github.com/mshortcodes/reverie/internal/models"
 )
+
+type performerCreateForm struct {
+}
 
 func (app *application) notFound(w http.ResponseWriter, r *http.Request) {
 	app.render(w, r, http.StatusNotFound, "not_found.tmpl", templateData{})
@@ -32,9 +38,46 @@ func (app *application) viewRecitalForm(w http.ResponseWriter, r *http.Request) 
 }
 
 func (app *application) submitRecitalForm(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte("submit recital form..."))
+	err := r.ParseForm()
+	if err != nil {
+		log.Print(err)
+		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
+		return
+	}
+
+	age, err := strconv.Atoi(r.PostForm.Get("age"))
+	if err != nil {
+		log.Print(err)
+		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
+		return
+	}
+
+	performer := models.Performer{
+		Name:       r.PostForm.Get("name"),
+		Age:        age,
+		Email:      r.PostForm.Get("email"),
+		Instrument: r.PostForm.Get("instrument"),
+		Song:       r.PostForm.Get("song"),
+		Composer:   r.PostForm.Get("composer"),
+	}
+
+	_, err = app.performers.Create(performer)
+	if err != nil {
+		log.Print(err)
+		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
+		return
+	}
+
+	http.Redirect(w, r, "/recital/performers", http.StatusSeeOther)
 }
 
 func (app *application) listRecitalPerformers(w http.ResponseWriter, r *http.Request) {
+	performers, err := app.performers.List()
+	if err != nil {
+		log.Print(err)
+		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
+		return
+	}
+
 	app.render(w, r, http.StatusOK, "performers.tmpl", templateData{})
 }

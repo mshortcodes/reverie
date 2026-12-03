@@ -32,3 +32,31 @@ func (m *PerformerModel) Create(p Performer) (int, error) {
 
 	return int(id), nil
 }
+
+func (m *PerformerModel) List() ([]Performer, error) {
+	query := `SELECT * FROM performers`
+
+	rows, err := m.DB.Query(query)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	performers := []Performer{}
+
+	for rows.Next() {
+		var p Performer
+		err := rows.Scan(&p.ID, &p.Name, &p.Age, &p.Email, &p.Instrument, &p.Song, &p.Composer)
+		if err != nil {
+			return nil, err
+		}
+		performers = append(performers, p)
+	}
+
+	err = rows.Err()
+	if err != nil {
+		return nil, err
+	}
+
+	return performers, nil
+}
