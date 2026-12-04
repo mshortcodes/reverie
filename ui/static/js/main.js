@@ -1,5 +1,5 @@
 const form = document.querySelector("form");
-form.addEventListener("submit", validateForm);
+form?.addEventListener("submit", validateForm);
 
 const validInstruments = ["bass", "cello", "clarinet", "drums", "guitar", "oboe", "piano", "saxophone", "trumpet", "trombone", "tuba", "ukulele", "voice", "viola", "violin"]
 

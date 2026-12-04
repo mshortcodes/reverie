@@ -3,9 +3,13 @@ package main
 import (
 	"html/template"
 	"path/filepath"
+
+	"github.com/mshortcodes/reverie/internal/models"
 )
 
-type templateData struct{}
+type templateData struct {
+	Performers []models.Performer
+}
 
 func newTemplateCache() (map[string]*template.Template, error) {
 	cache := map[string]*template.Template{}

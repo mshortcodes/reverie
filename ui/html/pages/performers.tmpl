@@ -1,3 +1,23 @@
 {{define "title"}}Performers{{end}} {{define "main"}}
-<p>view performers list here...</p>
+<h2 class="table-h2">Recital Performers</h2>
+<div class="table-container">
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Age</th>
+      <th>Instrument</th>
+      <th>Song</th>
+      <th>Composer</th>
+    </tr>
+    {{range .Performers}}
+    <tr>
+      <td>{{.Name}}</td>
+      <td>{{.Age}}</td>
+      <td>{{.Instrument}}</td>
+      <td>{{.Song}}</td>
+      <td>{{.Composer}}</td>
+    </tr>
+    {{end}}
+  </table>
+</div>
 {{end}}

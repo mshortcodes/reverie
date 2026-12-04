@@ -79,5 +79,9 @@ func (app *application) listRecitalPerformers(w http.ResponseWriter, r *http.Req
 		return
 	}
 
-	app.render(w, r, http.StatusOK, "performers.tmpl", templateData{})
+	data := templateData{
+		Performers: performers,
+	}
+
+	app.render(w, r, http.StatusOK, "performers.tmpl", data)
 }
