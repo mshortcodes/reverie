@@ -9,6 +9,7 @@ import (
 
 type templateData struct {
 	Performers []models.Performer
+	Flash      string
 }
 
 func newTemplateCache() (map[string]*template.Template, error) {

@@ -60,3 +60,14 @@ func (m *PerformerModel) List() ([]Performer, error) {
 
 	return performers, nil
 }
+
+func (m *PerformerModel) Delete(id int) error {
+	query := `DELETE FROM performers WHERE id = ?`
+
+	_, err := m.DB.Exec(query, id)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}

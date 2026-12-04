@@ -1,5 +1,5 @@
-const form = document.querySelector("form");
-form?.addEventListener("submit", validateForm);
+const recitalForm = document.querySelector(".recital-form");
+recitalForm?.addEventListener("submit", validateForm);
 
 const validInstruments = ["bass", "cello", "clarinet", "drums", "guitar", "oboe", "piano", "saxophone", "trumpet", "trombone", "tuba", "ukulele", "voice", "viola", "violin"]
 
@@ -14,14 +14,14 @@ const errList = [errName, errAge, errEmail, errInstrument, errSong, errComposer]
 function validateForm(e) {
   e.preventDefault();
 
-  const name = form.querySelector("#name").value.trim();
-  const ageStr = form.querySelector("#age").value.trim();
+  const name = recitalForm.querySelector("#name").value.trim();
+  const ageStr = recitalForm.querySelector("#age").value.trim();
   const age = parseInt(ageStr, 10);
-  const email = form.querySelector("#email").value.trim();
-  const instrumentInput = form.querySelector("#instrument")
+  const email = recitalForm.querySelector("#email").value.trim();
+  const instrumentInput = recitalForm.querySelector("#instrument")
   const instrument = instrumentInput.value.trim().toLowerCase();
-  const song = form.querySelector("#song").value.trim();
-  const composer = form.querySelector("#composer").value.trim();
+  const song = recitalForm.querySelector("#song").value.trim();
+  const composer = recitalForm.querySelector("#composer").value.trim();
 
   // Clear all error vals upon submission
   errList.forEach((err) => {
@@ -74,5 +74,5 @@ function validateForm(e) {
     return;
   }
 
-  form.submit();
+  recitalForm.submit();
 }

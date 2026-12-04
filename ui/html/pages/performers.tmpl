@@ -1,5 +1,8 @@
 {{define "title"}}Performers{{end}} {{define "main"}}
 <h2 class="table-h2">Recital Performers</h2>
+{{if .Flash}}
+<div class="flash">{{.Flash}}</div>
+{{end}}
 <div class="table-container">
   <table>
     <tr>
@@ -8,6 +11,7 @@
       <th>Instrument</th>
       <th>Song</th>
       <th>Composer</th>
+      <th>Action</th>
     </tr>
     {{range .Performers}}
     <tr>
@@ -16,6 +20,15 @@
       <td>{{.Instrument}}</td>
       <td>{{.Song}}</td>
       <td>{{.Composer}}</td>
+      <td>
+        <form
+          class="delete-form"
+          action="/recital/performers/{{.ID}}"
+          method="POST"
+        >
+          <input type="submit" value="❌" />
+        </form>
+      </td>
     </tr>
     {{end}}
   </table>

@@ -1,15 +1,13 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"net/http"
 	"strconv"
 
 	"github.com/mshortcodes/reverie/internal/models"
 )
-
-type performerCreateForm struct {
-}
 
 func (app *application) notFound(w http.ResponseWriter, r *http.Request) {
 	app.render(w, r, http.StatusNotFound, "not_found.tmpl", templateData{})
@@ -81,7 +79,27 @@ func (app *application) listRecitalPerformers(w http.ResponseWriter, r *http.Req
 
 	data := templateData{
 		Performers: performers,
+		Flash:      getFlash(w, r, "flash"),
 	}
 
+	// w.Header().Set("Cache-Control", "no-store")
+
 	app.render(w, r, http.StatusOK, "performers.tmpl", data)
+}
+
+func (app *application) deleteRecitalPerformer(w http.ResponseWriter, r *http.Request) {
+	id, err := strconv.Atoi(r.PathValue("id"))
+	if err != nil {
+		log.Print(err)
+		return
+	}
+
+	err = app.performers.Delete(id)
+	if err != nil {
+		log.Print(err)
+		return
+	}
+
+	setFlash(w, "flash", fmt.Sprintf("Successfully deleted performer with id %d", id))
+	http.Redirect(w, r, "/recital/performers", http.StatusSeeOther)
 }
