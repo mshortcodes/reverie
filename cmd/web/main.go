@@ -2,12 +2,16 @@ package main
 
 import (
 	"database/sql"
+	"fmt"
 	"html/template"
 	"log"
 	"net/http"
+	"os"
 
+	"github.com/joho/godotenv"
 	_ "github.com/mattn/go-sqlite3"
 	"github.com/mshortcodes/reverie/internal/models"
+	_ "github.com/tursodatabase/libsql-client-go/libsql"
 )
 
 type application struct {
@@ -17,12 +21,12 @@ type application struct {
 }
 
 func main() {
-	db, err := openDB("database.db")
+	err := godotenv.Load()
 	if err != nil {
-		log.Fatal(err)
+		log.Print(err)
 	}
 
-	err = initDB(db)
+	db, err := openDB()
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -45,8 +49,19 @@ func main() {
 	log.Fatal(err)
 }
 
-func openDB(dsn string) (*sql.DB, error) {
-	db, err := sql.Open("sqlite3", dsn)
+func openDB() (*sql.DB, error) {
+	dbURL := os.Getenv("TURSO_DB_URL")
+	authToken := os.Getenv("TURSO_DB_TOKEN")
+
+	if dbURL == "" {
+		log.Println("Using local database.")
+		return sql.Open("sqlite3", "database.db")
+	}
+
+	log.Println("Using remote database.")
+
+	dbConn := fmt.Sprintf("%s?authToken=%s", dbURL, authToken)
+	db, err := sql.Open("libsql", dbConn)
 	if err != nil {
 		return nil, err
 	}
@@ -58,36 +73,4 @@ func openDB(dsn string) (*sql.DB, error) {
 	}
 
 	return db, nil
-}
-
-func initDB(db *sql.DB) error {
-	query := `CREATE TABLE IF NOT EXISTS performers (
-		id INTEGER PRIMARY KEY,
-		name TEXT NOT NULL,
-		age INTEGER NOT NULL,
-		email TEXT NOT NULL,
-		instrument TEXT NOT NULL,
-		song TEXT NOT NULL,
-		composer TEXT NOT NULL
-	)`
-
-	_, err := db.Exec(query)
-	if err != nil {
-		return err
-	}
-
-	query = `CREATE TABLE IF NOT EXISTS teachers (
-		id INTEGER PRIMARY KEY,
-		name TEXT NOT NULL,
-		instrument TEXT NOT NULL,
-		bio TEXT NOT NULL,
-		image TEXT NOT NULL
-	)`
-
-	_, err = db.Exec(query)
-	if err != nil {
-		return err
-	}
-
-	return nil
 }
