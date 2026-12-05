@@ -76,5 +76,18 @@ func initDB(db *sql.DB) error {
 		return err
 	}
 
+	query = `CREATE TABLE IF NOT EXISTS teachers (
+		id INTEGER PRIMARY KEY,
+		name TEXT NOT NULL,
+		instrument TEXT NOT NULL,
+		bio TEXT NOT NULL,
+		image TEXT NOT NULL
+	)`
+
+	_, err = db.Exec(query)
+	if err != nil {
+		return err
+	}
+
 	return nil
 }

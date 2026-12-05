@@ -9,6 +9,8 @@ import (
 
 type templateData struct {
 	Performers []models.Performer
+	Teachers   []models.Teacher
+	Teacher    models.Teacher
 	Flash      string
 }
 

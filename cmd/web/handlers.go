@@ -18,7 +18,18 @@ func (app *application) home(w http.ResponseWriter, r *http.Request) {
 }
 
 func (app *application) listTeachers(w http.ResponseWriter, r *http.Request) {
-	app.render(w, r, http.StatusOK, "teachers.tmpl", templateData{})
+	teachers, err := app.teachers.List()
+	if err != nil {
+		log.Print(err)
+		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
+		return
+	}
+
+	data := templateData{
+		Teachers: teachers,
+	}
+
+	app.render(w, r, http.StatusOK, "teachers.tmpl", data)
 }
 
 func (app *application) viewTeacher(w http.ResponseWriter, r *http.Request) {
@@ -28,7 +39,17 @@ func (app *application) viewTeacher(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	app.render(w, r, http.StatusOK, "teacher.tmpl", templateData{})
+	teacher, err := app.teachers.Get(id)
+	if err != nil {
+		app.notFound(w, r)
+		return
+	}
+
+	data := templateData{
+		Teacher: teacher,
+	}
+
+	app.render(w, r, http.StatusOK, "teacher.tmpl", data)
 }
 
 func (app *application) viewRecitalForm(w http.ResponseWriter, r *http.Request) {
@@ -82,7 +103,7 @@ func (app *application) listRecitalPerformers(w http.ResponseWriter, r *http.Req
 		Flash:      getFlash(w, r, "flash"),
 	}
 
-	// w.Header().Set("Cache-Control", "no-store")
+	w.Header().Set("Cache-Control", "no-store")
 
 	app.render(w, r, http.StatusOK, "performers.tmpl", data)
 }

@@ -56,7 +56,7 @@ function validateForm(e) {
     errInstrument.textContent = "Instrument cannot be empty"
   } else if (!validInstruments.includes(instrument)) {
     errInstrument.textContent = "Must select from the dropdown list"
-    instrument.value = "";
+    instrumentInput.value = "";
   }
 
   if (!song) {

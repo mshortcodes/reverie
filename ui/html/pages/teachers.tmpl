@@ -1,3 +1,15 @@
 {{define "title"}}Teachers{{end}} {{define "main"}}
-<p>view teachers here...</p>
+<h2 class="teachers-grid-h2">Teachers</h2>
+<div class="teachers-grid">
+  {{range .Teachers}}
+  <a class="teachers-grid-card" href="/teachers/{{.ID}}">
+    <img
+      src="{{.Image}}"
+      alt="Photo of {{.Name}}"
+      class="teachers-grid-image"
+    />
+    <span class="teachers-grid-name">{{.Name}}</span>
+  </a>
+  {{end}}
+</div>
 {{end}}

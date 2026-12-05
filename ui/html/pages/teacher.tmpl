@@ -1,3 +1,18 @@
-{{define "title"}}Teacher Details{{end}} {{define "main"}}
-<p>view teacher details here...</p>
-{{end}}
+{{define "title"}}Teacher Details{{end}} {{define "main"}} {{with .Teacher}}
+<h2 class="teacher-details-h2">{{.Name}}</h2>
+<div class="teacher-details-flex">
+  <div class="teacher-details-container">
+    <div class="teacher-details-card">
+      <img
+        src="{{.Image}}"
+        alt="Photo of {{.Name}}"
+        class="teacher-details-image"
+      />
+      <span class="teacher-details-instrument">{{.Instrument}}</span>
+    </div>
+    <div class="teacher-details-right">
+      <p class="teacher-details-bio">{{.Bio}}</p>
+    </div>
+  </div>
+</div>
+{{end}} {{end}}
