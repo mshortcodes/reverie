@@ -115,12 +115,18 @@ func (app *application) deleteRecitalPerformer(w http.ResponseWriter, r *http.Re
 		return
 	}
 
+	performer, err := app.performers.Get(id)
+	if err != nil {
+		log.Print(err)
+		return
+	}
+
 	err = app.performers.Delete(id)
 	if err != nil {
 		log.Print(err)
 		return
 	}
 
-	setFlash(w, "flash", fmt.Sprintf("Successfully deleted performer with id %d", id))
+	setFlash(w, "flash", fmt.Sprintf("Successfully removed %s from the program.", performer.Name))
 	http.Redirect(w, r, "/recital/performers", http.StatusSeeOther)
 }

@@ -71,3 +71,16 @@ func (m *PerformerModel) Delete(id int) error {
 
 	return nil
 }
+
+func (m *PerformerModel) Get(id int) (Performer, error) {
+	query := `SELECT * FROM performers WHERE id = ?`
+
+	var p Performer
+
+	err := m.DB.QueryRow(query, id).Scan(&p.ID, &p.Name, &p.Age, &p.Email, &p.Instrument, &p.Song, &p.Composer)
+	if err != nil {
+		return Performer{}, err
+	}
+
+	return p, nil
+}
