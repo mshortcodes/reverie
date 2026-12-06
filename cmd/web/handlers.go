@@ -10,11 +10,11 @@ import (
 )
 
 func (app *application) notFound(w http.ResponseWriter, r *http.Request) {
-	app.render(w, r, http.StatusNotFound, "not_found.tmpl", templateData{})
+	app.render(w, http.StatusNotFound, "not_found.tmpl", templateData{})
 }
 
 func (app *application) home(w http.ResponseWriter, r *http.Request) {
-	app.render(w, r, http.StatusOK, "home.tmpl", templateData{})
+	app.render(w, http.StatusOK, "home.tmpl", templateData{})
 }
 
 func (app *application) listTeachers(w http.ResponseWriter, r *http.Request) {
@@ -29,7 +29,7 @@ func (app *application) listTeachers(w http.ResponseWriter, r *http.Request) {
 		Teachers: teachers,
 	}
 
-	app.render(w, r, http.StatusOK, "teachers.tmpl", data)
+	app.render(w, http.StatusOK, "teachers.tmpl", data)
 }
 
 func (app *application) viewTeacher(w http.ResponseWriter, r *http.Request) {
@@ -49,11 +49,11 @@ func (app *application) viewTeacher(w http.ResponseWriter, r *http.Request) {
 		Teacher: teacher,
 	}
 
-	app.render(w, r, http.StatusOK, "teacher.tmpl", data)
+	app.render(w, http.StatusOK, "teacher.tmpl", data)
 }
 
 func (app *application) viewRecitalForm(w http.ResponseWriter, r *http.Request) {
-	app.render(w, r, http.StatusOK, "recital.tmpl", templateData{})
+	app.render(w, http.StatusOK, "recital.tmpl", templateData{})
 }
 
 func (app *application) submitRecitalForm(w http.ResponseWriter, r *http.Request) {
@@ -105,7 +105,7 @@ func (app *application) listRecitalPerformers(w http.ResponseWriter, r *http.Req
 
 	w.Header().Set("Cache-Control", "no-store")
 
-	app.render(w, r, http.StatusOK, "performers.tmpl", data)
+	app.render(w, http.StatusOK, "performers.tmpl", data)
 }
 
 func (app *application) deleteRecitalPerformer(w http.ResponseWriter, r *http.Request) {
