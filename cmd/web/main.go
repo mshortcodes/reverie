@@ -8,7 +8,6 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/joho/godotenv"
 	_ "github.com/mattn/go-sqlite3"
 	"github.com/mshortcodes/reverie/internal/models"
 	_ "github.com/tursodatabase/libsql-client-go/libsql"
@@ -21,11 +20,6 @@ type application struct {
 }
 
 func main() {
-	err := godotenv.Load()
-	if err != nil {
-		log.Print(err)
-	}
-
 	db, err := openDB()
 	if err != nil {
 		log.Fatal(err)
