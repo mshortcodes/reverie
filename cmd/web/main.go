@@ -25,6 +25,11 @@ func main() {
 		log.Fatal(err)
 	}
 
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "4000"
+	}
+
 	templateCache, err := newTemplateCache()
 	if err != nil {
 		log.Fatal(err)
@@ -38,8 +43,8 @@ func main() {
 
 	mux := app.routes()
 
-	log.Print("starting server on :4000")
-	err = http.ListenAndServe(":4000", mux)
+	log.Print("starting server on :", port)
+	err = http.ListenAndServe(":"+port, mux)
 	log.Fatal(err)
 }
 
