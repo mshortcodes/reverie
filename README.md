@@ -6,7 +6,7 @@
 
 ## 📌 Project Overview
 
-**Reverie Music Academy** is a comprehensive web application developed as a term project. The application serves as an interactive community and information hub for a premier music academy, showcasing faculty members, recital sign-ups, and live program registries.
+**Reverie Music Academy** is a comprehensive web application developed as the term project for CS 601. The application serves as an interactive community and information hub for a premier music academy, showcasing faculty members, recital sign-ups, and live program registries.
 
 ### 🎯 Key Goals & Learning Objectives
 - **Semantic HTML5 Architecture**: Implemented strictly with semantic tags (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`, `<datalist>`, etc.) and integrated HTML5 SVG graphics.
@@ -88,7 +88,7 @@ The Recital sign-up form (`/recital/signup`) is equipped with custom JavaScript 
 ### 3. 💾 Dynamic Database CRUD & Flash Notifications
 - **Performers Registry**: Submitting the recital form inserts a new record into the database (`INSERT INTO performers (...)`) and redirects to `/recital/performers`.
 - **Instant Deletion**: Each performer row provides a deletion action (`POST /recital/performers/{id}`) executing `DELETE FROM performers WHERE id = ?`.
-- **Cookie Flash Messages**: Removing a performer triggers a secure temporary HTTP cookie that displays a dismissible green success notification banner upon redirection, automatically invalidated upon receipt (`Cache-Control: no-store`).
+- **Cookie Flash Messages**: Removing a performer triggers a secure temporary HTTP cookie that displays a green success notification banner upon redirection, automatically invalidated upon receipt (`Cache-Control: no-store`).
 
 ---
 
@@ -184,6 +184,7 @@ In compliance with academic integrity and course guidelines, the scope of artifi
 - **AI-Assisted Assets & Content Generation**:
   - **Imagery**: AI generation tools were used to produce graphic assets, including the homepage hero banner (`hero.png`), decorative background imagery (`snowflakes.png`), and all 20 teacher portraits in `ui/static/img/teachers/`.
   - **Text Content & Bios**: AI was used to generate all text content across the site, including the academy's "About Us" and introductory paragraphs, as well as the 20 fictional faculty biographies. This was done to avoid infringing on other's privacy with real biographies.
+  - **Validation Regex**: AI was used to generate the regular expression used for email validation.
   - **Documentation & Consultation**: AI was utilized to assist in drafting this `README.md` file and for general consultation.
 - **Student-Authored Code**:
   - **All Go backend code** (`cmd/web/`, `internal/models/`), routing, HTTP handlers, template caching, and database queries were written by the student.
